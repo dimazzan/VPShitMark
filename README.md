@@ -15,7 +15,7 @@ curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/run.sh | b
 curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/run.sh | bash -s -- -json > result.json
 ```
 
-The launcher uses a versioned release when available; otherwise builds the Go source in a temporary directory using an existing Go installation or a checksum-verified official toolchain. The fallback downloads about 67 MB if Go is missing. No system packages are installed. Run only code you trust; inspect run.sh first if desired.
+The launcher downloads a precompiled, versioned Linux executable from [GitHub Releases](https://github.com/dimazzan/VPShitMark/releases/tag/network-v0.1.0), checks its SHA-256 checksum, executes it from a temporary directory and cleans up afterwards. No Go compiler, build tools, package installation or compilation on the tested VPS. Requires Bash, curl, coreutils (including sha256sum), and trusted CA certificates. If a release asset is unavailable or verification fails, the launcher exits without running anything. Run only code you trust; inspect run.sh first if desired.
 
 ## Methodology v0.1.0
 
@@ -29,7 +29,11 @@ Options: `-help`, `-json`, `-skip-ping`, `-speed-nodes 0..5`, `-mib 16..512` (mu
 
 Not yet implemented: iPerf3, IPv6, historical RIPE Atlas baseline/normalized score, reverse measurements, loaded latency. Public endpoint performance is not independently calibrated. GeoIP may be imprecise. Exit status 1 means no successful ping or speed result.
 
-## Build and test
+## Releases and CI
+
+The GitHub Actions workflow tests the Go source and builds static Linux amd64/arm64 executables with `CGO_ENABLED=0`. On successful builds from `main`, it publishes a versioned release and SHA-256 files; existing releases are not overwritten. For a new release, bump the version in `network/main.go` and `run.sh` together. The workflow can also be started manually from the Actions tab.
+
+## Build and test (development only)
 
 ```bash
 cd network
