@@ -1,5 +1,28 @@
 # VPShitMark
 
+## Full VPS benchmark · Debian 13 amd64
+
+The standalone `benchmark.sh` runner requires root and measures CPU, OpenSSL crypto (including ML-KEM-768), memory, scheduler/syscall latency, cyclictest with CPU/RAM load at 25/50/75/100%, oslat, loopback networking, fio and three external LibreSpeed servers. Five sequential passes produce 69 numeric fields, static ASN/AS Name, a UUID and two private result files under `/var/tmp/vpshit-0/`.
+
+```bash
+# Measure locally without an API token
+curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | bash -s -- --no-upload
+# Short real five-pass verification, not eligible for publication
+curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | bash -s -- --debug --yes --no-upload
+# Check the aggregator schema, measure, then offer to upload a draft
+curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | bash -s -- --site https://dev0.0o0o0.ovh
+```
+
+Normal measurement time targets 20–35 minutes, excluding dependency installation; slow tools, setup and timeouts can extend it. The API token is prompted without echo and is never saved in reports. Uploads require the matching 69-field website schema (`migrate` and `benchmarks:install-fields` in the website project); the runner checks it before measuring. A repeated upload of the original JSON reuses the same draft.
+
+Internet servers must have median TCP RTT 15–80 ms and a different ASN from the VPS; three distinct ASNs are preferred. Selected endpoints stay fixed across passes. Each direction runs for 8 seconds with three connections. Unavailable measurements are reported with a reason, without synthetic substitute values.
+
+The normal runner reserves 128 MiB of available memory and uses a private, prefilled 1 GiB regular file for fio. It can write substantially more data during testing. Only its own temporary processes and disk file are cleaned up; results remain. It does not change firewall, routes, sysctl or stop other services. Dependencies come from Debian packages; LibreSpeed CLI 1.0.15 is pinned and SHA-256 verified. Inspect the script before running it.
+
+Use `--help` for options, `--show-plan` for the method/field manifest, or `--upload /path/result.json --site https://host` to retry an existing result. The separate `run.sh` tool below remains available.
+
+## Standalone network experiment
+
 Experimental network benchmark for Linux amd64/arm64. No installation or root required if Linux permits ICMP ping sockets. All measurement logic is in Go (standard library only).
 
 ```bash
