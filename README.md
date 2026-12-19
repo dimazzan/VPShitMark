@@ -4,7 +4,7 @@
 
 Test your VPS in five passes: CPU, memory, disk, encryption, internet speed and latency under load.
 
-**Debian 13 (amd64) · root · curl · 30 minutes or more**
+**Debian 13 (amd64) · root · curl · ~30–45 minutes**
 
 Use an idle VPS with systemd, cgroup v2, IPv4 internet access and 2 GiB free in `/var/tmp`. The script installs or updates required packages.
 
@@ -36,7 +36,7 @@ Both commands print the paths to `result.txt` (your report) and `result.json` (f
 
 За пять проходов скрипт проверит процессор, память, диск, скорость шифрования и интернета, а также задержки под нагрузкой.
 
-**Debian 13 (amd64) · root · curl · от 30 минут**
+**Debian 13 (amd64) · root · curl · примерно 30–45 минут**
 
 Подключитесь к свободному VPS по SSH от имени root. Нужны systemd, cgroup v2, доступ в интернет по IPv4 и 2 ГиБ свободного места в `/var/tmp`. Скрипт сам установит или обновит нужные пакеты.
 
