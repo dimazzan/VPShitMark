@@ -13,7 +13,7 @@
 <p align="center"><a href="https://0o0o0.ovh/"><strong>Compare VPS plans and benchmarks → 0o0o0.ovh</strong></a></p>
 
 > [!WARNING]
-> Use an idle VPS. Tests put heavy load on the server and can use **over 30 GiB of traffic**. Keep your SSH session open.
+> Use an idle VPS. Tests put heavy load on the server and can use **over 30 GiB of traffic**.
 
 ## 🚀 Run the benchmark
 
@@ -24,7 +24,7 @@ Log in to your VPS as **root** and choose **one** command.
 Copy and paste as is. Results stay on your VPS.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | bash -s -- --no-upload
+curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | bash
 ```
 
 ### Already have a VPShit API key?
@@ -37,12 +37,20 @@ curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.
 
 You’ll get a link to a **draft**. Nothing is published automatically.
 
+### Can I close SSH?
+
+Yes. Once progress appears, close the terminal or press **Ctrl+C**. The test and any requested upload continue. Reconnect and run the **command without a key** to see progress or the finished report.
+
+For a fresh test, replace the final `bash` with `bash -s -- --new`. To stop a test, use `bash -s -- --stop`.
+
 ## 📊 Results
 
 Both commands print the paths to two files:
 
 - **`result.txt`** — all five passes, medians and averages.
 - **`result.json`** — keep this file unchanged for later upload.
+
+If upload failed, replace the final `bash` in the API key command with `bash -s -- --retry`. No new test is needed.
 
 ## 📋 Requirements
 
