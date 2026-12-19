@@ -1,47 +1,63 @@
 # VPShitMark
 
-Test CPU, encryption, memory, disk, latency under load and internet speed in five passes.
+[По-русски ↓](#по-русски)
 
-**Before you start:** log in to an idle Debian 13 (amd64) VPS as root. You need curl, systemd, cgroup v2, IPv4 internet access and more than 1.5 GiB free in `/var/tmp`. The [script](benchmark.sh) installs or updates required packages.
+Test your VPS in five passes: CPU, memory, disk, encryption, internet speed and latency under load.
 
-Allow **30 minutes or more**. The tests put heavy load on the VPS and can transfer **up to 30 GiB of test data** plus overhead. Keep your SSH session open.
+**Debian 13 (amd64) · root · curl · 30 minutes or more**
 
-## Run and upload automatically
+Use an idle VPS with systemd, cgroup v2, IPv4 internet access and 2 GiB free in `/var/tmp`. The script installs or updates required packages.
 
-Replace **`PASTE_TOKEN_HERE`** with your API token. Keep the quotes. The VPShit address is already filled in. Paste the line into your VPS terminal and press Enter once.
+> The tests put heavy load on your server and can use over 30 GiB of traffic. Keep your SSH session open.
 
-**Warning:** the command includes your token and may stay in shell history. Use the hidden prompt below on shared machines.
+### Run and upload to [VPShit](https://0o0o0.ovh)
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh -o ~/vpshit-benchmark.sh && API_TOKEN='PASTE_TOKEN_HERE' bash ~/vpshit-benchmark.sh --site https://0o0o0.ovh
-```
-
-No more prompts from the script. When the test finishes, it uploads a **draft** and prints its ID and link. It does not publish the result in the catalog.
-
-### Prefer to keep the token out of shell history?
-
-Copy this line unchanged. At `API-токен:`, paste your token and press Enter. Nothing appears while you paste.
+Replace `YOUR_API_KEY` with your key. Keep the quotes. The key may stay in your shell history.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh -o ~/vpshit-benchmark.sh && bash ~/vpshit-benchmark.sh
+curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | API_TOKEN='YOUR_API_KEY' bash
 ```
 
-## No token? Run the same tests without uploading results
+You’ll get a link to a draft. Nothing is published automatically.
+
+### Run without a key
+
+Copy and run as is. The results stay on your VPS.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh -o ~/vpshit-benchmark.sh && bash ~/vpshit-benchmark.sh --no-upload
+curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | bash -s -- --no-upload
 ```
 
-Internet speed tests still run. Both commands print the path to **result.txt** (82 metrics, medians and averages) and **result.json** (for upload).
+Both commands print the paths to `result.txt` (your report) and `result.json` (for later upload).
 
-## Upload a saved result without running the tests again
+---
 
-On the same VPS, paste the full path to your completed `result.json` when prompted, then enter your token.
+## По-русски
+
+За пять проходов скрипт проверит процессор, память, диск, скорость шифрования и интернета, а также задержки под нагрузкой.
+
+**Debian 13 (amd64) · root · curl · от 30 минут**
+
+Подключитесь к свободному VPS по SSH от имени root. Нужны systemd, cgroup v2, доступ в интернет по IPv4 и 2 ГиБ свободного места в `/var/tmp`. Скрипт сам установит или обновит нужные пакеты.
+
+> Тесты сильно нагружают сервер и могут израсходовать больше 30 ГиБ трафика. Не закрывайте SSH-сессию до конца проверки.
+
+### Запустить и отправить результат на [VPShit](https://0o0o0.ovh)
+
+Замените `YOUR_API_KEY` на свой ключ, оставьте кавычки и вставьте команду в терминал. Ключ может остаться в истории команд.
 
 ```bash
-read -r -p "Path to result.json: " file && bash ~/vpshit-benchmark.sh --upload "$file"
+curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | API_TOKEN='YOUR_API_KEY' bash
 ```
 
-Keep the original JSON and UUID unchanged. For other options, run `bash ~/vpshit-benchmark.sh --help`.
+В конце появится ссылка на черновик. В каталоге результат автоматически не публикуется.
 
-[Network-only test](network/README.md)
+### Запустить без ключа
+
+Скопируйте команду целиком и нажмите Enter. Результаты останутся на VPS.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | bash -s -- --no-upload
+```
+
+В обоих случаях скрипт покажет пути к двум файлам: `result.txt` — отчёт для чтения, `result.json` — для загрузки на сайт позже.
