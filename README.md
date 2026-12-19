@@ -1,63 +1,51 @@
-# VPShitMark
+<h1 align="center">VPShitMark</h1>
 
-[По-русски ↓](#по-русски)
+<p align="center"><strong>English</strong> · <a href="README.ru.md">Русский</a></p>
+<p align="center">Five passes to test CPU, memory, disk, encryption, internet speed and latency under load.</p>
 
-Test your VPS in five passes: CPU, memory, disk, encryption, internet speed and latency under load.
+<p align="center">
+  <img alt="Debian: 13" src="https://img.shields.io/badge/Debian-13-A81D33">
+  <img alt="Arch: amd64" src="https://img.shields.io/badge/Arch-amd64-475569">
+  <img alt="Time: 30–45 min" src="https://img.shields.io/badge/Time-30%E2%80%9345%20min-0369A1">
+  <img alt="Metrics: 82" src="https://img.shields.io/badge/Metrics-82-0F766E">
+</p>
 
-**Debian 13 (amd64) · root · curl · ~30–45 minutes**
+> [!WARNING]
+> Use an idle VPS. Tests put heavy load on the server and can use **over 30 GiB of traffic**. Keep your SSH session open.
 
-Use an idle VPS with systemd, cgroup v2, IPv4 internet access and 2 GiB free in `/var/tmp`. The script installs or updates required packages.
+## 🚀 Run the benchmark
 
-> The tests put heavy load on your server and can use over 30 GiB of traffic. Keep your SSH session open.
+Log in to your VPS as **root** and choose **one** command.
 
-### Run and upload to [VPShit](https://0o0o0.ovh)
+### Upload to [VPShit](https://0o0o0.ovh)
 
-Replace `YOUR_API_KEY` with your key. Keep the quotes. The key may stay in your shell history.
+Replace `YOUR_API_KEY` with your key. Keep the quotes. Your key may remain in shell history.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | API_TOKEN='YOUR_API_KEY' bash
 ```
 
-You’ll get a link to a draft. Nothing is published automatically.
+You’ll get a link to a **draft**. Nothing is published automatically.
 
 ### Run without a key
 
-Copy and run as is. The results stay on your VPS.
+Copy and paste as is. Results stay on your VPS.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | bash -s -- --no-upload
 ```
 
-Both commands print the paths to `result.txt` (your report) and `result.json` (for later upload).
+## 📊 Results
 
----
+Both commands print the paths to two files:
 
-## По-русски
+- **`result.txt`** — all five passes, medians and averages.
+- **`result.json`** — keep this file unchanged for later upload.
 
-За пять проходов скрипт проверит процессор, память, диск, скорость шифрования и интернета, а также задержки под нагрузкой.
+## 📋 Requirements
 
-**Debian 13 (amd64) · root · curl · примерно 30–45 минут**
+- Debian 13 (amd64) with systemd and cgroup v2
+- Root access, curl and IPv4 internet access
+- 2 GiB free in `/var/tmp`
 
-Подключитесь к свободному VPS по SSH от имени root. Нужны systemd, cgroup v2, доступ в интернет по IPv4 и 2 ГиБ свободного места в `/var/tmp`. Скрипт сам установит или обновит нужные пакеты.
-
-> Тесты сильно нагружают сервер и могут израсходовать больше 30 ГиБ трафика. Не закрывайте SSH-сессию до конца проверки.
-
-### Запустить и отправить результат на [VPShit](https://0o0o0.ovh)
-
-Замените `YOUR_API_KEY` на свой ключ, оставьте кавычки и вставьте команду в терминал. Ключ может остаться в истории команд.
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | API_TOKEN='YOUR_API_KEY' bash
-```
-
-В конце появится ссылка на черновик. В каталоге результат автоматически не публикуется.
-
-### Запустить без ключа
-
-Скопируйте команду целиком и нажмите Enter. Результаты останутся на VPS.
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | bash -s -- --no-upload
-```
-
-В обоих случаях скрипт покажет пути к двум файлам: `result.txt` — отчёт для чтения, `result.json` — для загрузки на сайт позже.
+The [script](benchmark.sh) installs or updates the remaining packages.
