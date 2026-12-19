@@ -10,22 +10,14 @@
   <img alt="Метрики: 82" src="https://img.shields.io/badge/%D0%9C%D0%B5%D1%82%D1%80%D0%B8%D0%BA%D0%B8-82-0F766E">
 </p>
 
+<p align="center"><a href="https://0o0o0.ovh/"><strong>Сравнить тарифы VPS и результаты тестов → 0o0o0.ovh</strong></a></p>
+
 > [!WARNING]
 > Запускайте на свободном VPS. Тесты сильно нагружают сервер и могут израсходовать **больше 30 ГиБ трафика**. Не закрывайте SSH-сессию до конца проверки.
 
 ## 🚀 Запуск
 
 Подключитесь к VPS под **root** и выберите **одну** команду.
-
-### С отправкой на [VPShit](https://0o0o0.ovh)
-
-Замените `YOUR_API_KEY` на свой ключ. Кавычки оставьте. Ключ может остаться в истории команд.
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | API_TOKEN='YOUR_API_KEY' bash
-```
-
-В конце появится ссылка на **черновик**. В каталог результат автоматически не попадёт.
 
 ### Без ключа
 
@@ -34,6 +26,16 @@ curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.
 ```bash
 curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | bash -s -- --no-upload
 ```
+
+### Есть API-ключ VPShit?
+
+Замените `YOUR_API_KEY` на свой ключ. Кавычки оставьте. Ключ может остаться в истории команд.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | API_TOKEN='YOUR_API_KEY' bash
+```
+
+В конце появится ссылка на **черновик**. В каталог результат автоматически не попадёт.
 
 ## 📊 Результаты
 

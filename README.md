@@ -10,22 +10,14 @@
   <img alt="Metrics: 82" src="https://img.shields.io/badge/Metrics-82-0F766E">
 </p>
 
+<p align="center"><a href="https://0o0o0.ovh/"><strong>Compare VPS plans and benchmarks → 0o0o0.ovh</strong></a></p>
+
 > [!WARNING]
 > Use an idle VPS. Tests put heavy load on the server and can use **over 30 GiB of traffic**. Keep your SSH session open.
 
 ## 🚀 Run the benchmark
 
 Log in to your VPS as **root** and choose **one** command.
-
-### Upload to [VPShit](https://0o0o0.ovh)
-
-Replace `YOUR_API_KEY` with your key. Keep the quotes. Your key may remain in shell history.
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | API_TOKEN='YOUR_API_KEY' bash
-```
-
-You’ll get a link to a **draft**. Nothing is published automatically.
 
 ### Run without a key
 
@@ -34,6 +26,16 @@ Copy and paste as is. Results stay on your VPS.
 ```bash
 curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | bash -s -- --no-upload
 ```
+
+### Already have a VPShit API key?
+
+Replace `YOUR_API_KEY` with your key. Keep the quotes. Your key may remain in shell history.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.sh | API_TOKEN='YOUR_API_KEY' bash
+```
+
+You’ll get a link to a **draft**. Nothing is published automatically.
 
 ## 📊 Results
 
