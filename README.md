@@ -37,6 +37,8 @@ curl -fsSL https://raw.githubusercontent.com/dimazzan/VPShitMark/main/benchmark.
 
 You’ll get a link to a **draft**. Nothing is published automatically.
 
+If Ookla cannot fetch its configuration directly, prefix `bash` with `OOKLA_PROXY='http://user:pass@host:port'` (also supports `socks5h://`). Only `cli.speedtest.net:443` may use the proxy. Measurements stay direct. Use a secure channel: neither proxy protocol encrypts the password.
+
 ### Can I close SSH?
 
 Yes. Once progress appears, close the terminal or press **Ctrl+C**. The test and any requested upload continue. Reconnect and run the **command without a key** to see progress or the finished report.
