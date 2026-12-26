@@ -6,14 +6,14 @@
 <p align="center">
   <img alt="Debian: 13" src="https://img.shields.io/badge/Debian-13-A81D33">
   <img alt="Архитектура: amd64" src="https://img.shields.io/badge/%D0%90%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0-amd64-475569">
-  <img alt="Время: 30–45 мин" src="https://img.shields.io/badge/%D0%92%D1%80%D0%B5%D0%BC%D1%8F-30%E2%80%9345%20%D0%BC%D0%B8%D0%BD-0369A1">
-  <img alt="Метрики: 82" src="https://img.shields.io/badge/%D0%9C%D0%B5%D1%82%D1%80%D0%B8%D0%BA%D0%B8-82-0F766E">
+  <img alt="Время: ~50 мин" src="https://img.shields.io/badge/%D0%92%D1%80%D0%B5%D0%BC%D1%8F-~50%20%D0%BC%D0%B8%D0%BD-0369A1">
+  <img alt="Метрики: 65" src="https://img.shields.io/badge/%D0%9C%D0%B5%D1%82%D1%80%D0%B8%D0%BA%D0%B8-65-0F766E">
 </p>
 
 <p align="center"><a href="https://0o0o0.ovh/"><strong>Сравнить тарифы VPS и результаты тестов → 0o0o0.ovh</strong></a></p>
 
 > [!WARNING]
-> Запускайте на свободном VPS. Тесты сильно нагружают сервер и могут израсходовать **больше 30 ГиБ трафика**.
+> Запускайте на свободном VPS. Тесты сильно нагружают сервер и могут израсходовать **больше 100 ГБ трафика**.
 
 ## 🚀 Запуск
 

@@ -6,14 +6,14 @@
 <p align="center">
   <img alt="Debian: 13" src="https://img.shields.io/badge/Debian-13-A81D33">
   <img alt="Arch: amd64" src="https://img.shields.io/badge/Arch-amd64-475569">
-  <img alt="Time: 30–45 min" src="https://img.shields.io/badge/Time-30%E2%80%9345%20min-0369A1">
-  <img alt="Metrics: 82" src="https://img.shields.io/badge/Metrics-82-0F766E">
+  <img alt="Time: ~50 min" src="https://img.shields.io/badge/Time-~50%20min-0369A1">
+  <img alt="Metrics: 65" src="https://img.shields.io/badge/Metrics-65-0F766E">
 </p>
 
 <p align="center"><a href="https://0o0o0.ovh/"><strong>Compare VPS plans and benchmarks → 0o0o0.ovh</strong></a></p>
 
 > [!WARNING]
-> Use an idle VPS. Tests put heavy load on the server and can use **over 30 GiB of traffic**.
+> Use an idle VPS. Tests put heavy load on the server and can use **over 100 GB of traffic**.
 
 ## 🚀 Run the benchmark
 
